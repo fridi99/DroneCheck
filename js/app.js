@@ -61,11 +61,18 @@ listElement.addEventListener('click', (event) => {
 });
 
 document.getElementById('submit-btn').addEventListener('click', async() => {
+  const btn = event.target;
   const techName = document.getElementById('tech-name').value;
   const getStatus = (id) => {
     const task = tasks.find(t => t.id === id);
     return task ? (task.isCompleted ? "Done" : "Pending") : "N/A";
   };
+
+  // 1. Disable the button and show "Submitting..."
+  btn.disabled = true;
+  btn.innerText = "Submitting...";
+  btn.style.opacity = "0.6"; // Visual cue that it's inactive
+  btn.style.cursor = "not-allowed";
 
   // Prepare the payload matching your sheet columns
   const payload = {
@@ -86,11 +93,19 @@ document.getElementById('submit-btn').addEventListener('click', async() => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-
+    btn.innerText = "Submitted Successfully!";
     alert("Report submitted successfully!");
+    btn.disabled = false;
+    btn.innerText = "Submit Report";
+    btn.style.opacity = "1";
+    btn.style.cursor = "pointer";
   } catch (error) {
     console.error('Error:', error);
     alert("Failed to submit. Check your connection.");
+    btn.disabled = false;
+    btn.innerText = "Submit Report";
+    btn.style.opacity = "1";
+    btn.style.cursor = "pointer";
   }
 });
 
